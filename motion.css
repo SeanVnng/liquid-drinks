@@ -1,0 +1,43 @@
+/* Direction artistique en mouvement : calques décoratifs, sans transformer les modèles 3D. */
+.motion-surface{position:relative;isolation:isolate;overflow:clip;background-color:var(--scene-base,#f7f8ef)}
+.motion-atmosphere{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--scene-base,#f7f8ef)}
+.motion-wash{position:absolute;inset:-22%;background:radial-gradient(ellipse at 12% 18%,var(--scene-a,#bef479) 0,transparent 51%),radial-gradient(ellipse at 87% 32%,var(--scene-b,#ffabd9) 0,transparent 55%),radial-gradient(ellipse at 40% 100%,var(--scene-c,#9bbdff) 0,transparent 58%);animation:liquidMesh 17s ease-in-out infinite alternate;animation-play-state:paused;will-change:transform}
+.motion-surface.is-in-view>.motion-atmosphere>.motion-wash{animation-play-state:running}
+.motion-shape{position:absolute;z-index:-1;pointer-events:none;left:25%;top:26%;font:clamp(190px,32vw,480px)/1 Arial,sans-serif;color:var(--shape-color,#17382c);opacity:.1;user-select:none}
+.intro.motion-surface>.motion-atmosphere{opacity:.32;background:transparent}
+.hero.motion-surface>.motion-atmosphere,.product-section.motion-surface>.motion-atmosphere{opacity:.32;background:transparent}
+.hero.motion-surface>.motion-atmosphere>.motion-wash,.product-section.motion-surface>.motion-atmosphere>.motion-wash{background:radial-gradient(ellipse at 10% 10%,#fff6,transparent 50%),radial-gradient(ellipse at 100% 95%,var(--accent),transparent 65%),radial-gradient(ellipse at 65% 30%,#fff5,transparent 50%)}
+.hero.motion-surface,.product-section.motion-surface{background-color:var(--hero)}
+.motion-surface:not(.is-in-view)>.motion-atmosphere>.motion-wash{will-change:auto}
+.motion-sweep{position:absolute;inset:0;z-index:7;pointer-events:none;transform:scaleX(0)}
+.motion-ribbon{position:relative;height:66px;overflow:hidden;background:var(--ribbon-bg,#18372e);color:var(--ribbon-ink,#d8f77b);isolation:isolate;z-index:2}
+.motion-ribbon-track{width:max-content;height:100%;display:flex;align-items:center;gap:30px;font:500 23px/1 var(--body);letter-spacing:-.04em;white-space:nowrap;animation:liquidRibbon 25s linear infinite;animation-play-state:paused}
+.motion-ribbon-track>span{display:flex;align-items:center;gap:30px;padding-right:30px}
+.motion-ribbon-track i{font:30px Arial,sans-serif;font-style:normal}.motion-ribbon.is-in-view .motion-ribbon-track{animation-play-state:running}.motion-ribbon.is-reversed .motion-ribbon-track{animation-direction:reverse}
+.motion-surface .network-title,.motion-surface .network-subtitle,.motion-surface .nutrition-intro h2,.motion-surface>.section-heading h2,.motion-surface>.section-heading h3{transform-origin:10% 70%}
+.motion-surface .nutrition-card,.motion-surface .station-detail,.motion-surface .simulator-card,.motion-surface .sensor-card,.motion-surface .reward-card,.motion-surface .impact-cards article{box-shadow:0 15px 40px #18372e0c}
+.motion-surface .station-detail{background:#f7fcf0ed;border:1px solid #fff8}
+.motion-surface .simulator-card{background:#f8edffed;border:1px solid #fff8}
+.motion-surface .sensor-card{background:#effcddec;border:1px solid #fff8}
+.motion-surface .three-grid article{border:1px solid #fff9}
+.motion-surface .nutrition-products,.motion-surface .recycling-steps,.motion-surface .price-input{position:relative;z-index:1}
+.motion-surface .nutrition-product{background:#fff4}.motion-surface .nutrition-product[aria-pressed=true]{background:#17332c}
+.motion-surface .fine-print{color:#233f35}.motion-surface .nutrition-card #nutrition-note{color:#52675c}
+.motion-surface .phone-frame{box-shadow:25px 30px 0 #18372e1c,0 35px 60px #6c2a7625}
+.motion-surface .fitness-pass{box-shadow:25px 30px 0 #b93f5a20,0 25px 60px #8a351e20}
+.motion-surface .map-shell{box-shadow:0 22px 55px #1843321c}
+.motion-surface.is-in-view .map-pin[aria-pressed=true]{animation:liquidPin 2.7s ease-out infinite}
+.motion-surface .impact-tag,.motion-surface .round-stamp{box-shadow:0 8px 25px #18372e15}
+.motion-surface .round-stamp{background:#f4ff64}.motion-surface .impact-tag{background:#fff6a3}
+.motion-surface .faq-grid details{box-shadow:0 15px 35px #43235113;transition:background .3s}.motion-surface .faq-grid details[open]{background:#f4ffcd}
+.motion-surface .benefit-card{box-shadow:0 25px 45px #43235120}
+.motion-surface .footer-word{position:relative;z-index:1;text-shadow:0 10px 40px #762c6e15}
+.action-button,.pill{position:relative;overflow:hidden}.action-button:after,.pill:after{content:'';position:absolute;inset:-30% -20%;background:linear-gradient(100deg,transparent 30%,#fff3 50%,transparent 70%);transform:translateX(-140%);pointer-events:none}.action-button:hover:after,.pill:hover:after{animation:liquidShine .7s ease-out}
+.single-page .site-menu{border-bottom:1px solid #fff2}.single-page .site-menu.is-scrolled{background:#153b32ed}
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:160;pointer-events:none;transform-origin:left;background:linear-gradient(90deg,#dcfa5c,#7de5ec,#f8a0d6,#ffd15b);transform:scaleX(0)}
+@keyframes liquidMesh{from{transform:translate3d(-4%,-3%,0) rotate(-7deg) scale(1.04)}to{transform:translate3d(6%,4%,0) rotate(8deg) scale(1.12)}}
+@keyframes liquidRibbon{to{transform:translateX(-50%)}}
+@keyframes liquidShine{to{transform:translateX(140%)}}
+@keyframes liquidPin{0%{box-shadow:0 0 0 0 #e53b6550}85%,100%{box-shadow:0 0 0 20px #e53b6500}}
+@media(max-width:800px){.motion-ribbon{height:53px}.motion-ribbon-track{font-size:17px;gap:20px;animation-duration:32s}.motion-ribbon-track>span{gap:20px;padding-right:20px}.motion-shape{font-size:220px;opacity:.08}.motion-wash{inset:-12%;animation-duration:22s}.motion-surface .phone-frame{box-shadow:12px 18px 0 #18372e17,0 20px 40px #6c2a7615}.motion-surface .fitness-pass{box-shadow:12px 18px 0 #b93f5a20}.motion-surface .map-shell{box-shadow:0 15px 30px #18433215}}
+@media(prefers-reduced-motion:reduce){.motion-wash,.motion-ribbon-track,.motion-surface.is-in-view .map-pin[aria-pressed=true]{animation:none!important;will-change:auto}.motion-shape{display:none}.motion-ribbon-track{transform:none}.scroll-progress{display:none}}

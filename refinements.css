@@ -1,0 +1,28 @@
+/* Compact product actions, with a separate, clearly spaced nutrition link. */
+.product-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin:0 0 8px}
+.product-copy #learn-more{display:inline-flex;align-items:center;justify-content:center;gap:17px;width:auto;min-width:0;min-height:40px;padding:10px 17px;font:500 12px/1.25 var(--body);border-radius:40px;flex:none}
+.product-copy #learn-more>span{font-size:16px;line-height:1}
+.product-actions .nutrition-shortcut{margin:0;padding:9px 0;font-size:12px;line-height:1.4;white-space:nowrap;text-underline-offset:5px}
+.motion-line{display:inline-block;max-width:100%;vertical-align:top;transform-origin:50% 100%}
+.lifestyle-scroll-scene{perspective:1400px}
+#lifestyle.wheel-scroll .photo-card{transform-origin:center;backface-visibility:hidden;will-change:transform}
+@media(max-width:640px){.product-actions{gap:10px 12px}.product-copy #learn-more{font-size:10px;padding:10px 12px;gap:9px}.product-actions .nutrition-shortcut{font-size:10.5px}}
+@media(prefers-reduced-motion:reduce){.motion-line{transform:none!important;opacity:1!important}#lifestyle .photo-card{will-change:auto}}
+
+/* The vote uses exactly the same scene palette as the FAQ. */
+.flavor-vote.motion-surface{background:#a34c9e;color:white}
+.vote-card{color:#18372e}
+.flavor-vote .vote-note,.flavor-vote .vote-rotate{color:#ffffffe0}
+.vote-view-controls{display:none;align-items:center;justify-content:center;gap:8px;margin:-12px 0 20px}
+.has-3d-preview .vote-view-controls{display:flex}
+.vote-view-controls button{font-size:10px;border:1px solid #18372e50;background:#ffffff70;color:#18372e;padding:7px 12px;border-radius:30px;min-height:32px}
+.vote-view-controls button:hover{background:white}
+@media(prefers-reduced-motion:no-preference){
+  .intro-can{will-change:transform}
+  .pill>span,.action-button>span,.vote-button>span{transition:translate .25s}
+  .pill:hover>span,.action-button:hover>span,.vote-button:hover>span{translate:3px -2px}
+  .vote-stage canvas{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .vote-stage:hover canvas{transform:translateY(-6px) scale(1.025)}
+  .thumbnail img{transition:transform .3s}
+  .thumbnail:hover img{transform:translateY(-5px) rotate(4deg)}
+}

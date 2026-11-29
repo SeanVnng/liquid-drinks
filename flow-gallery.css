@@ -1,0 +1,108 @@
+/* Scoped to the existing Flow section. The document keeps its native scroll. */
+#flow-stories {
+  --flow-top: 80px;
+  padding: 0;
+  scroll-margin-top: var(--flow-top);
+}
+#flow-stories .flow-scene { padding: 48px 5%; }
+#flow-stories .flow-heading { margin: 0 auto 36px; }
+#flow-stories .flow-heading h2 { margin: 16px 0; }
+#flow-stories .flow-heading p { margin: 16px 0 0; }
+#flow-stories .flow-caption { display: none; }
+#flow-stories .flow-square { max-width: 1120px; }
+#flow-stories .flow-photo { aspect-ratio: 3 / 4; }
+#flow-stories .flow-photo img { object-position: 50% 40%; }
+#flow-stories .flow-photo > div { left: 22px; right: 22px; bottom: 24px; }
+#flow-stories .flow-photo h3 { font-size: clamp(22px, 2.2vw, 32px); }
+#flow-stories.is-flow-3d {
+  height: calc(100svh - var(--flow-top) + var(--flow-travel));
+  overflow: clip;
+}
+#flow-stories.is-flow-3d .flow-scene {
+  position: sticky;
+  top: var(--flow-top);
+  height: calc(100svh - var(--flow-top));
+  padding: clamp(16px, 3vh, 36px) 0 18px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+#flow-stories.is-flow-3d .flow-heading { padding: 0 24px; margin: 0 auto; }
+#flow-stories.is-flow-3d .flow-heading h2 {
+  font-size: clamp(48px, 6.4vw, 90px);
+  margin: 12px 0 14px;
+}
+#flow-stories.is-flow-3d .flow-heading h2 br { display: none; }
+#flow-stories.is-flow-3d .flow-heading p { margin: 0; font-size: 13px; line-height: 1.5; }
+#flow-stories.is-flow-3d .flow-square {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  perspective: var(--flow-perspective, 1200px);
+  perspective-origin: 50% 47%;
+  /* Do not clip/flatten here: the perspective and each card share a 3D space. */
+  transform-style: preserve-3d;
+  touch-action: pan-y;
+}
+#flow-stories.is-flow-3d .flow-square:focus-visible {
+  outline: 2px solid #17392e;
+  outline-offset: -8px;
+}
+#flow-stories.is-flow-3d .flow-photo {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: var(--flow-card-width);
+  height: var(--flow-card-height);
+  aspect-ratio: auto;
+  border-radius: 18px;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  box-shadow: 0 18px 35px #17392e22;
+  will-change: transform;
+}
+#flow-stories.is-flow-3d .flow-photo:after { inset: 52% 0 0; }
+#flow-stories.is-flow-3d .flow-photo h3 { font-size: clamp(22px, 2vw, 30px); margin: 8px 0 0; }
+#flow-stories.is-flow-3d .flow-photo p { display: none; }
+#flow-stories.is-flow-3d .flow-photo span { font-size: 9px; }
+#flow-stories.is-flow-3d .flow-photo img { transition: none; transform: none; }
+#flow-stories.is-flow-3d .flow-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 5% 0;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+#flow-stories .flow-pagination { display: flex; align-items: center; gap: 12px; font-variant-numeric: tabular-nums; }
+#flow-stories .flow-meter { width: clamp(60px, 10vw, 140px); height: 2px; background: #17392e30; }
+#flow-stories .flow-meter i { display: block; height: 100%; background: #17392e; transform-origin: left; transform: scaleX(.1111); }
+@media (max-width: 600px) {
+  #flow-stories { --flow-top: 72px; }
+  #flow-stories .flow-scene { padding: 40px 5%; }
+  #flow-stories .flow-square { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+  #flow-stories.is-flow-3d .flow-heading h2 { font-size: clamp(39px, 9.5vw, 57px); }
+  #flow-stories.is-flow-3d .flow-heading .kicker { font-size: 9px; }
+  #flow-stories.is-flow-3d .flow-heading p { font-size: 11px; }
+  #flow-stories.is-flow-3d .flow-photo { border-radius: 14px; }
+  #flow-stories.is-flow-3d .flow-photo > div { left: 16px; right: 16px; bottom: 20px; }
+  #flow-stories.is-flow-3d .flow-caption { flex-wrap: wrap; justify-content: center; gap: 12px 28px; font-size: 8px; }
+  #flow-stories.is-flow-3d .flow-scroll-hint { width: 100%; text-align: center; }
+}
+@media (max-height: 650px) and (min-width: 601px) {
+  #flow-stories.is-flow-3d .flow-heading h2 { font-size: 48px; margin: 6px 0; }
+  #flow-stories.is-flow-3d .flow-heading p { display: none; }
+  #flow-stories.is-flow-3d .flow-photo > div { left: 16px; bottom: 16px; }
+  #flow-stories.is-flow-3d .flow-photo h3 { font-size: 21px; }
+}
+@media (max-width: 360px) {
+  #flow-stories.is-flow-3d .flow-heading h2 br { display: initial; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #flow-stories .flow-photo img { transition: none; }
+}

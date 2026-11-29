@@ -1,0 +1,33 @@
+/* Keep all three benefit cards centred, without a horizontal scroll animation. */
+.benefits-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;width:100%;max-width:1440px;margin-inline:auto}
+.benefits-track .benefit-card{width:auto;max-width:none;min-width:0;padding:clamp(24px,2.3vw,38px)}
+.benefits-track .benefit-card h3{font-size:clamp(21px,1.8vw,28px)}
+.benefits-track .benefit-card p{font-size:clamp(12px,1vw,15px)}
+.flavor-vote{background:#f8f6ed;color:#18372e;scroll-margin-top:85px}
+.vote-heading{max-width:850px;text-align:center;margin:0 auto 50px}
+.vote-heading h2{font:clamp(52px,6.7vw,100px)/1 var(--display);text-transform:uppercase;letter-spacing:-.035em;margin:22px 0}
+.vote-heading>p{font-size:15px;line-height:1.6}
+.vote-grid{max-width:1440px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.vote-card{min-width:0;position:relative;background:var(--vote-soft);border-radius:28px;padding:22px;border:2px solid transparent;transition:border-color .2s,box-shadow .2s}
+.vote-card.is-selected{border-color:#18372e;box-shadow:0 10px 30px #18372e18}
+.vote-card-top{display:flex;justify-content:space-between;gap:6px;font-size:9px;letter-spacing:.04em;min-height:20px;align-items:center}
+.vote-selected{visibility:hidden;background:#18372e;color:white;border-radius:20px;padding:5px 8px;white-space:nowrap}
+.is-selected .vote-selected{visibility:visible}
+.vote-stage{height:clamp(280px,29vw,420px);position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 50%,var(--vote-color),transparent 68%);touch-action:pan-y;cursor:grab;margin:8px 0 22px}
+.vote-stage:active{cursor:grabbing}
+.vote-stage img{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply}
+.vote-stage img[hidden]{display:none}
+.vote-stage canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.vote-product h3{font:clamp(27px,2.8vw,43px)/1.05 var(--display);text-transform:uppercase;letter-spacing:-.025em;margin:0 0 12px}
+.vote-product p{font-size:12px;line-height:1.6;min-height:40px;margin:0 0 18px}
+.vote-button{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#18372e;color:white;border-radius:50px;padding:16px 20px;width:100%;font-size:13px;transition:background .2s,color .2s}
+.vote-button:hover{background:#294e41}
+.vote-button[aria-pressed=true]{background:#dafa72;color:#18372e}
+.vote-feedback{max-width:800px;margin:32px auto 0;text-align:center}
+#vote-status{font-size:17px;line-height:1.5;min-height:26px}
+.vote-note,.vote-rotate{font-size:11px;line-height:1.7;margin-top:12px;color:#52675c}
+.vote-rotate{display:none}
+.has-vote-models .vote-rotate{display:block}
+@media(max-width:1000px){.vote-grid{gap:15px}.vote-card{padding:16px}.vote-card-top{font-size:8px;letter-spacing:0}.vote-product h3{font-size:29px}.site-menu nav{gap:5px}.site-menu nav a{padding:8px 7px}}
+@media(max-width:700px){.benefits-track,.vote-grid{grid-template-columns:1fr;max-width:480px;gap:20px}.benefits-track .benefit-card{min-height:330px;padding:30px}.benefits-track .benefit-card h3{font-size:27px;margin-top:38px}.benefits-track .benefit-card p{font-size:14px}.flavor-vote{padding:60px 6%;scroll-margin-top:72px}.vote-heading{margin-bottom:32px}.vote-heading h2{font-size:clamp(44px,11vw,66px)}.vote-heading>p{font-size:13px}.vote-card{padding:22px}.vote-stage{height:350px}.vote-card-top{font-size:10px}.vote-product h3{font-size:38px}.vote-product p{min-height:0}.vote-feedback{margin-top:26px}#vote-status{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.vote-card,.vote-button{transition:none}}
