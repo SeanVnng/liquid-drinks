@@ -2143,6 +2143,10 @@ export default {
     "en": "KEEP YOUR FLOW.",
     "es": "SIGUE A TU RITMO."
   },
+  "1,000 STEPS → 10 POINTS": {
+    "en": "1,000 STEPS → 10 POINTS",
+    "es": "1.000 PASOS → 10 PUNTOS"
+  },
   "A LIQUID carton unlocked.": {
     "en": "A LIQUID carton unlocked.",
     "es": "Un envase LIQUID desbloqueado."

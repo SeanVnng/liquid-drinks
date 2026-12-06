@@ -9,6 +9,7 @@ flavors.forEach((flavor,index)=>{
  assert.equal(dictionary[flavor.name].es,expected[index].toUpperCase());
 });
 assert.equal(dictionary['Keep the city flowing'].es,'Mantén el movimiento');
+assert.equal(dictionary['1,000 STEPS → 10 POINTS'].es,'1.000 PASOS → 10 PUNTOS');
 for(const key of ['YOUR MOVEMENT. YOUR REWARDS.','KEEP YOUR FLOW.','Good questions.','Clear answers.','How do I earn LIQUID points?','How many steps for a LIQUID drink?','THREE NEW FLAVOURS. YOUR CALL.','Nutrition ↻']){
  assert.ok(dictionary[key]?.es && dictionary[key].es!==dictionary[key].en,`Missing Spanish translation: ${key}`);
 }

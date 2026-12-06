@@ -4,6 +4,7 @@ const menu=$('.site-menu'),toggle=$('.menu-toggle');
 toggle.onclick=()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));menu.classList.toggle('menu-open',open);};
 all('#main-menu a').forEach(a=>a.onclick=()=>{menu.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');});
 addEventListener('keydown',e=>{if(e.key==='Escape'){menu.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');}});
+document.addEventListener('pointerdown',event=>{if(!menu.contains(event.target)){menu.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');}});
 addEventListener('scroll',()=>menu.classList.toggle('is-scrolled',scrollY>50),{passive:true});
 const cities=[
  ['Madrid',40.4168,-3.7038,'Retiro','Urban walks','Paseos urbanos','Pure Water'],

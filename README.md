@@ -67,3 +67,10 @@ The voting section now shares the exact FAQ scene colours. Additional finite ani
 Animated mesh backgrounds, scrolling ribbons (including mobile) and the selected map pin are active again. Fitness and About us use the current section structure. Title entrances, alternating card entrances and the photo assembly now follow native IntersectionObserver visibility and replay when a section is revisited. They do not depend on GSAP or cached scroll positions. Existing GSAP parallax, introductory carton movement, product transitions, the native horizontal lifestyle gallery and all vote interactions are retained. Reduced-motion preferences still disable animation.
 
 Verified in the browser: Stations, Mobile app, Fitness, Impact and About us entrances; replay on return; moving backgrounds and mobile ribbons; EN/ES headings; no horizontal page overflow at 390 px.
+
+
+### Responsive mobile — décembre 2026
+
+Sur les écrans de 800 px et moins, le carrousel produit affiche une seule bouteille 3D centrée, avec sélection par les flèches et les pastilles. Le cadrage orthographique conserve une largeur minimale pendant la rotation ; les modèles du vote adaptent aussi leur caméra à leur conteneur. Un geste horizontal fait tourner le produit ; un geste vertical conserve le défilement natif et le zoom tactile reste disponible.
+
+`responsive.css` adapte la navigation jusqu’à 1100 px, les sections, la simulation mobile, la nutrition et les cartes. Les tests de cadrage et de direction tactile sont inclus dans `npm test`.

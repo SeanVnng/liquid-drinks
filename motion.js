@@ -42,7 +42,7 @@
     layers.push({section,atmosphere,shape,colors:[a,b,c],index});
   });
 
-  const ribbons=[['#stations','FIND YOUR STATION','24/7. YOUR WAY.','#18372e','#dafa72'],['#mobile-app','MOVE. EARN. REPEAT.','1,000 STEPS → 100 POINTS','#f08bbf','#18372e'],['#fitness','YOUR MOVEMENT. YOUR REWARDS.','KEEP YOUR FLOW.','#18372e','#ffcf89'],['#impact','CARTON FIRST. ALWAYS SORT.','THINK ABOUT WHAT’S NEXT.','#dfef75','#18372e']];
+  const ribbons=[['#stations','FIND YOUR STATION','24/7. YOUR WAY.','#18372e','#dafa72'],['#mobile-app','MOVE. EARN. REPEAT.','1,000 STEPS → 10 POINTS','#f08bbf','#18372e'],['#fitness','YOUR MOVEMENT. YOUR REWARDS.','KEEP YOUR FLOW.','#18372e','#ffcf89'],['#impact','CARTON FIRST. ALWAYS SORT.','THINK ABOUT WHAT’S NEXT.','#dfef75','#18372e']];
   ribbons.forEach(([selector,text,second,bg,ink],index)=>{
     const group=document.querySelector(selector);if(!group)return;
     const band=document.createElement('div');band.className='motion-ribbon'+(index%2?' is-reversed':'');band.setAttribute('aria-hidden','true');band.style.setProperty('--ribbon-bg',bg);band.style.setProperty('--ribbon-ink',ink);

@@ -3,6 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { flavors } from './flavors.js';
+import {orthographicFrame, dragIntent} from './product-layout.mjs';
 
 const $ = selector => document.querySelector(selector);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -33,6 +34,8 @@ function selectFlavor(index) {
   [...dots.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===active)));
   [...thumbnails.children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===active)));
   document.querySelectorAll('.fallback-product').forEach(el=>{el.src=f.thumbnail;el.alt=f.title;});
+  const heroPhoto=document.querySelector('.hero-gallery img:nth-child(3)');
+  if(heroPhoto){heroPhoto.src=f.thumbnail;heroPhoto.alt=f.title;}
   detailCans.forEach((can,i)=>{ can.visible=i===active; });
   $('#nutrition-product-name').textContent=f.title;
   $('#nutrition').style.setProperty('--nutrition-accent',f.color);
@@ -51,14 +54,22 @@ function bindRotation(element) {
   let drag=null;
   const publish=()=>{element.dataset.rotation=orientations[active].yaw.toFixed(3);dirty=true;wakeRender();};
   element.addEventListener('pointerdown',event=>{
-    if(event.button!==0 || event.target.closest('button,a'))return;
-    const angle=orientations[active];drag={id:event.pointerId,index:active,x:event.clientX,y:event.clientY,yaw:angle.yaw,pitch:angle.pitch};
-    element.setPointerCapture(event.pointerId);element.classList.add('is-dragging');element.focus({preventScroll:true});
+    if(event.button!==0 || !event.isPrimary || event.target.closest('button,a'))return;
+    const angle=orientations[active];drag={id:event.pointerId,index:active,x:event.clientX,y:event.clientY,yaw:angle.yaw,pitch:angle.pitch,type:event.pointerType,intent:event.pointerType==='touch'?'pending':'rotate'};
+    if(drag.intent==='rotate'){element.setPointerCapture(event.pointerId);element.classList.add('is-dragging');element.focus({preventScroll:true});}
   });
   element.addEventListener('pointermove',event=>{
     if(!drag||event.pointerId!==drag.id)return;
-    const angle=orientations[drag.index];angle.yaw=drag.yaw+(event.clientX-drag.x)*.012;
-    angle.pitch=THREE.MathUtils.clamp(drag.pitch+(event.clientY-drag.y)*.006,-.55,.55);publish();
+    const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+    if(drag.intent==='pending'){
+      drag.intent=dragIntent(dx,dy,drag.type);
+      if(drag.intent==='scroll'){drag=null;return;}
+      if(drag.intent==='pending')return;
+      element.setPointerCapture(event.pointerId);element.classList.add('is-dragging');
+    }
+    const angle=orientations[drag.index];angle.yaw=drag.yaw+dx*.012;
+    if(drag.type!=='touch')angle.pitch=THREE.MathUtils.clamp(drag.pitch+dy*.006,-.55,.55);
+    publish();
   });
   const finish=event=>{if(!drag||event.pointerId!==drag.id)return;drag=null;element.classList.remove('is-dragging');if(element.hasPointerCapture(event.pointerId))element.releasePointerCapture(event.pointerId);};
   ['pointerup','pointercancel','lostpointercapture'].forEach(type=>element.addEventListener(type,finish));
@@ -96,7 +107,14 @@ function createView(element,detail=false) {
   const key=new THREE.DirectionalLight(0xffffff,2.5);key.position.set(-3,5,6);scene.add(key);
   const rim=new THREE.DirectionalLight(0xffffff,3);rim.position.set(5,2,-4);scene.add(rim);
   const view={element,renderer,scene,camera,detail,visible:true,aspect:1};
-  const resize=new ResizeObserver(()=>{const w=element.clientWidth,h=element.clientHeight;if(!w||!h)return;view.aspect=w/h;const half=detail?(matchMedia('(max-width:640px)').matches?2.4:2):2.55;camera.left=-half*view.aspect;camera.right=half*view.aspect;camera.top=half;camera.bottom=-half;camera.updateProjectionMatrix();renderer.setSize(w,h,false);dirty=true;wakeRender();});resize.observe(element);view.resize=resize;
+  const resize=new ResizeObserver(()=>{
+    const w=element.clientWidth,h=element.clientHeight;if(!w||!h)return;
+    view.aspect=w/h;view.mobile=matchMedia('(max-width:800px)').matches;
+    const {halfWidth,halfHeight}=orthographicFrame(view.aspect,detail,view.mobile);
+    camera.left=-halfWidth;camera.right=halfWidth;camera.top=halfHeight;camera.bottom=-halfHeight;camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(devicePixelRatio,view.mobile?1:1.25));
+    renderer.setSize(w,h,false);element.dataset.layout=view.mobile?'single':'gallery';dirty=true;wakeRender();
+  });resize.observe(element);view.resize=resize;
   const observer=new IntersectionObserver(entries=>{view.visible=entries[0].isIntersecting;dirty=true;wakeRender();},{rootMargin:'100px'});observer.observe(element);view.observer=observer;
   renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();renderer.domElement.hidden=true;element.querySelector('.can-fallback')?.removeAttribute('hidden');$('#render-notice').hidden=false;});
   views.push(view);return view;
@@ -134,11 +152,14 @@ function render(time=0) {
   lastRender=time;
   const animate=!reduced.matches;
   heroCans.forEach((can,index)=>{
+    const mobile=views[0]?.mobile;
+    can.visible=!mobile||index===active;
+    if(!can.visible)return;
     let delta=(index-active+flavors.length)%flavors.length;if(delta>Math.floor(flavors.length/2))delta-=flavors.length;
     const compressed=Math.min(1,(views[0]?.aspect??2)/2.5);
-    const targetX=delta*2.05*compressed, targetY=delta===0?.12:.03-Math.abs(delta)*.14;
+    const targetX=mobile?0:delta*2.05*compressed, targetY=mobile?0:delta===0?.12:.03-Math.abs(delta)*.14;
     const targetScale=delta===0?1.12:Math.abs(delta)===1?.98:.84;
-    const lerp=continuous?.14:1;
+    const lerp=mobile?1:continuous?.14:1;
     can.position.x=THREE.MathUtils.lerp(can.position.x,targetX,lerp);
     can.position.y=THREE.MathUtils.lerp(can.position.y,targetY,lerp);
     can.position.z=THREE.MathUtils.lerp(can.position.z,delta===0?1:-Math.abs(delta)*.45,lerp);

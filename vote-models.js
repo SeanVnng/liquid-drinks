@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {perspectiveDistance, dragIntent} from './product-layout.mjs';
 
 const models={mango:'mango-rush',coco:'coco-chill',mint:'mint-frost'};
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
@@ -47,16 +48,37 @@ async function createView(element){
       const tick=now=>{const p=reduced.matches?1:Math.min(1,(now-start)/600),ease=1-Math.pow(1-p,3);pivot.rotation.y=from+(to-from)*ease;pivot.rotation.x*=1-ease;render();if(p<1)poseFrame=requestAnimationFrame(tick);else poseFrame=0;};
       if(reduced.matches)tick(start+600);else poseFrame=requestAnimationFrame(tick);
     };
-    resize=new ResizeObserver(()=>{const w=element.clientWidth,h=element.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);render();});resize.observe(element);
+    const normalized={width:size.x*3/size.y,height:3,depth:size.z*3/size.y};
+    const resizeView=()=>{
+      const w=element.clientWidth,h=element.clientHeight;if(!w||!h)return;
+      camera.aspect=w/h;camera.position.set(0,0,perspectiveDistance(normalized,camera.aspect,camera.fov));camera.lookAt(0,0,0);camera.updateProjectionMatrix();renderer.setSize(w,h,false);render();
+    };
+    resize=new ResizeObserver(resizeView);resize.observe(element);
     let drag=null;
-    element.addEventListener('pointerdown',event=>{if(event.button!==0)return;cancelPose();drag={id:event.pointerId,x:event.clientX,y:event.clientY,yaw:pivot.rotation.y,pitch:pivot.rotation.x};element.setPointerCapture(event.pointerId);element.focus({preventScroll:true});});
-    element.addEventListener('pointermove',event=>{if(!drag||event.pointerId!==drag.id)return;pivot.rotation.y=drag.yaw+(event.clientX-drag.x)*.012;pivot.rotation.x=THREE.MathUtils.clamp(drag.pitch+(event.clientY-drag.y)*.006,-.5,.5);render();});
+    element.addEventListener('pointerdown',event=>{
+      if(event.button!==0||!event.isPrimary)return;
+      cancelPose();drag={id:event.pointerId,x:event.clientX,y:event.clientY,yaw:pivot.rotation.y,pitch:pivot.rotation.x,type:event.pointerType,intent:event.pointerType==='touch'?'pending':'rotate'};
+      if(drag.intent==='rotate'){element.setPointerCapture(event.pointerId);element.focus({preventScroll:true});}
+    });
+    element.addEventListener('pointermove',event=>{
+      if(!drag||event.pointerId!==drag.id)return;
+      const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+      if(drag.intent==='pending'){
+        drag.intent=dragIntent(dx,dy,drag.type);
+        if(drag.intent==='scroll'){drag=null;return;}
+        if(drag.intent==='pending')return;
+        element.setPointerCapture(event.pointerId);
+      }
+      pivot.rotation.y=drag.yaw+dx*.012;
+      if(drag.type!=='touch')pivot.rotation.x=THREE.MathUtils.clamp(drag.pitch+dy*.006,-.5,.5);
+      render();
+    });
     const finish=event=>{if(drag?.id!==event.pointerId)return;drag=null;if(element.hasPointerCapture(event.pointerId))element.releasePointerCapture(event.pointerId);};
     ['pointerup','pointercancel','lostpointercapture'].forEach(type=>element.addEventListener(type,finish));
     element.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home'].includes(event.key))return;cancelPose();if(event.key==='ArrowLeft')pivot.rotation.y-=.2;else if(event.key==='ArrowRight')pivot.rotation.y+=.2;else pivot.rotation.set(0,-.15,-.035);event.preventDefault();render();});
     element.closest('.vote-card').querySelectorAll('[data-vote-view]').forEach(button=>button.addEventListener('click',()=>rotateTo(button.dataset.voteView==='back'?Math.PI-.15:-.15)));
     renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();cancelPose();renderer.domElement.hidden=true;element.querySelector('img').hidden=false;element.dataset.modelReady='false';element.closest('.vote-card').classList.remove('has-3d-preview');});
-    renderer.setSize(element.clientWidth,element.clientHeight,false);camera.aspect=element.clientWidth/element.clientHeight;camera.updateProjectionMatrix();render();
+    resizeView();
     element.querySelector('img').hidden=true;element.dataset.modelReady='true';element.closest('.vote-card').classList.add('has-3d-preview');document.querySelector('#vote').classList.add('has-vote-models');
     if(!reduced.matches){pivot.rotation.y=-.65;rotateTo(-.15);}
     views.push({renderer,resize,cancelPose});
