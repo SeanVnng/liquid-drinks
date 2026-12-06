@@ -6,6 +6,6 @@
   "scripts": {
     "start": "node server.mjs",
     "check": "node --check app.js && node --check ui.js && node --check flavors.js && node --check server.mjs && node --check network.js && node --check move-core.mjs && node --check app-sw.js && node --check motion.js && node --check startup.js && node --check experience.js && node --check live-converter.js && node --check i18n.js && node --check translations.js && node --check vote.js && node --check vote-models.js && node --check lifestyle-gallery.js && node --check site-animations.js && node --check section-animations.js && node --check flow-gallery.js",
-    "test": "node tests/move.test.mjs"
+    "test": "node tests/move.test.mjs && node tests/i18n.test.mjs"
   }
 }

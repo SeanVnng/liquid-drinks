@@ -1,0 +1,58 @@
+/* Brand and content refinements; keep the site's existing palette and fonts. */
+.site-menu .menu-brand {display:flex;align-items:center;flex:none;line-height:1;letter-spacing:0}
+.site-menu .menu-brand img {display:block;width:130px;height:auto;max-height:34px;object-fit:contain}
+.intro-bottom>p {font-size:clamp(20px,2.1vw,32px);line-height:1.2;max-width:460px;letter-spacing:-.04em}
+.product-copy h2 {overflow-wrap:normal;hyphens:none}
+.benefit-card h3 {word-spacing:.05em;letter-spacing:-.035em}
+.benefit-card h3 br {display:initial}
+#nutrition {grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,100px);align-items:center}
+#nutrition .nutrition-intro h2 {font-size:clamp(44px,5.3vw,80px);margin:20px 0 24px}
+#nutrition .nutrition-intro>p {max-width:420px;font-size:14px}
+#nutrition .nutrition-products {gap:8px;margin-top:28px;max-width:460px}
+#nutrition .nutrition-product {max-width:none;min-height:48px;padding:13px 16px;border:1px solid #17382c30;background:#ffffff65;border-radius:12px;line-height:1.4;font-size:12px;transition:background .2s,border-color .2s}
+#nutrition .nutrition-product:hover {background:#fff}
+#nutrition .nutrition-product[aria-pressed=true] {color:#fff;background:#17382c;border-color:#17382c}
+#nutrition .nutrition-color {width:11px;height:11px}
+#nutrition .nutrition-card {width:100%;max-width:640px;margin:auto;background:#fffef8;border:1px solid #17382c20;border-radius:22px;box-shadow:0 20px 55px #17382c12;overflow:hidden}
+#nutrition .nutrition-card-heading {position:relative;padding:26px 28px;background:#17382c;color:#fffef8;border-bottom:5px solid var(--nutrition-accent)}
+#nutrition .nutrition-card-heading .eyebrow {color:#dbefa8;font-size:9px;letter-spacing:.15em}
+#nutrition .nutrition-card-heading h3 {font:500 clamp(22px,2.2vw,32px)/1.2 var(--body);letter-spacing:-.045em;margin:13px 0 10px;overflow-wrap:normal}
+#nutrition .nutrition-card-heading p {font-size:11px;color:#e3e9df}
+#nutrition table {width:calc(100% - 48px);margin:12px 24px 0;font:12px/1.5 var(--body);table-layout:fixed}
+#nutrition table thead {font-size:8px;letter-spacing:.12em;color:#52675a}
+#nutrition th,#nutrition td {padding:10px 0;border-bottom:1px solid #17382c16}
+#nutrition th {width:62%;font-weight:400;padding-right:14px}
+#nutrition td {font-weight:600;white-space:nowrap;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+#nutrition .mineral-row {background:#edf3df}
+#nutrition .mineral-row th {padding-left:12px}
+#nutrition .mineral-row td {padding-right:12px}
+#nutrition #nutrition-note {padding:17px 24px 22px;font-size:9px;line-height:1.6;color:#52675a}
+.live-tier-list {flex-wrap:wrap}
+.live-tier-list>div {min-width:100px;line-height:1.5}
+.phone-frame .step-ring strong {font-variant-numeric:tabular-nums}
+.phone-frame .step-ring span {font-size:7px;letter-spacing:0}
+.phone-frame .phone-points {font-variant-numeric:tabular-nums}
+.phone-frame [data-phone-panel="rewards"]>p {line-height:1.8}
+.vote-view-controls {gap:10px;flex-wrap:wrap}
+@media(max-width:800px){
+ .site-menu .menu-brand img{width:112px;max-height:28px}
+ #nutrition{grid-template-columns:1fr;gap:32px}
+ #nutrition .nutrition-products{max-width:none;display:grid;grid-template-columns:1fr 1fr}
+ #nutrition .nutrition-product:last-child{grid-column:1/-1}
+ #nutrition .nutrition-intro>p{max-width:520px}
+ .intro-bottom>p{font-size:20px;max-width:250px}
+}
+@media(max-width:480px){
+ .site-menu .menu-brand img{width:98px}
+ #nutrition{padding:48px 5%}
+ #nutrition .nutrition-intro h2{font-size:43px}
+ #nutrition .nutrition-product{font-size:10px;padding:12px 10px;gap:9px}
+ #nutrition .nutrition-card-heading{padding:22px}
+ #nutrition table{width:calc(100% - 32px);margin:10px 16px 0;font-size:11px}
+ #nutrition th{width:61%;padding-right:6px;overflow-wrap:anywhere}
+ #nutrition td{font-size:10px}
+ #nutrition #nutrition-note{padding:15px 16px 20px;font-size:8px}
+ .live-tier-list>div{min-width:80px}
+ .live-limits{font-size:8px;gap:6px;flex-wrap:wrap}
+ .compact-rewards h3{font-size:22px}
+}

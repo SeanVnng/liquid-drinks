@@ -6,11 +6,11 @@ Extract the entire folder, run lancer-site.cmd and open http://127.0.0.1:4173/ .
 
 ## Current experience
 
-One page, seven navigation anchors. EN / ES language buttons in the header; English is the default. The selected language is stored locally. The interface, nutrition tables, city information, FAQ, accessibility labels and live converter support both languages. Product flavour names are brand names.
+One page, seven navigation anchors. EN / ES language buttons in the header; English is the default. The selected language is stored locally. The interface, nutrition tables, city information, FAQ, accessibility labels and live converter support both languages. The five product names are translated in Spanish throughout the interface; embedded packaging artwork is preserved.
 
 Mobile app and Fitness have been consolidated into two sections: the interactive phone plus its live slider, followed by four reward cards. The duplicate simulator, experimental sensor counter, wallet redemption UI, history, separate fitness pass and subscription calculator have been removed. Existing local wallet data is not deleted, but no longer used by this simplified concept.
 
-The slider, gauge and reward calculation all stop at 40,000 steps. 1,000 steps = 100 points; fitness milestones are 10,000 / 25,000 / 40,000 steps for 10 / 20 / 25 percent. These are simulated rewards; no real partnership or purchase is connected. The phone panels use a compact layout with no internal scrollbar. The gauge value is centred and smaller, with the heading above the ring.
+The slider and gauge preview accumulated activity up to 400,000 steps across multiple days. 1,000 steps = 10 points; one carton costs 500 points (50,000 steps). Fitness milestones are 100,000 / 250,000 / 400,000 steps for 10 / 20 / 25 percent. These are simulated rewards; no real partnership or purchase is connected. The phone panels use a compact layout with no internal scrollbar. The gauge value is centred and smaller, with the heading above the ring.
 
 Five original GLB product models and manual rotation remain. The lifestyle gallery retains wheel-controlled horizontal movement on desktop, with native touch scrolling on small screens. The four supplied photos assemble in the About us section.
 
