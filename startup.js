@@ -13,5 +13,5 @@
     notice('3D preview unavailable.','Extract the full ZIP, run lancer-site.cmd and open http://127.0.0.1:4173/.');
     return;
   }
-  document.querySelector('script[src="app.js"]')?.addEventListener('error',()=>notice('The 3D module could not load.','Check your connection, run the complete folder with lancer-site.cmd and refresh the page.'));
+  document.querySelector('script[type="module"][src^="app.js"]')?.addEventListener('error',()=>notice('The 3D module could not load.','Check your connection, run the complete folder with lancer-site.cmd and refresh the page.'));
 })();

@@ -74,3 +74,7 @@ Verified in the browser: Stations, Mobile app, Fitness, Impact and About us entr
 Sur les écrans de 800 px et moins, le carrousel produit affiche une seule bouteille 3D centrée, avec sélection par les flèches et les pastilles. Le cadrage orthographique conserve une largeur minimale pendant la rotation ; les modèles du vote adaptent aussi leur caméra à leur conteneur. Un geste horizontal fait tourner le produit ; un geste vertical conserve le défilement natif et le zoom tactile reste disponible.
 
 `responsive.css` adapte la navigation jusqu’à 1100 px, les sections, la simulation mobile, la nutrition et les cartes. Les tests de cadrage et de direction tactile sont inclus dans `npm test`.
+
+L’intro réserve maintenant une zone pour le visuel et une zone pour le slogan et le bouton, y compris dans un viewport vertical large (jusqu’à 1100 px). Les bouteilles restent derrière le titre. Les ressources modifiées sont versionnées pour éviter qu’un ancien CSS reste affiché sur téléphone.
+
+`carton-drag.mjs` partage la rotation tactile entre les produits et les propositions du vote : un déplacement de 75 % de la zone fait un tour complet. Une inertie courte et bornée accompagne le relâchement ; le défilement vertical, les annulations natives, les commandes de remise à zéro et la réduction des animations restent respectés. `tests/carton-drag.test.mjs` couvre les gestes continus dans les deux sens et ces interruptions.

@@ -16,14 +16,17 @@
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.fromTo('.product-visual',{y:35,scale:.96},{y:0,scale:1,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#flavors',start:'top 85%',once:true}});
       gsap.fromTo('.product-copy .description,.product-actions,.thumbnail-row',{y:22,opacity:.3},{y:0,opacity:1,duration:.8,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'#flavors',start:'top 75%',once:true}});
+      gsap.from('.footer-word',{yPercent:20,scrollTrigger:{trigger:'.footer',start:'top bottom',end:'bottom bottom',scrub:1}});
+    });
+    // Keep the mobile collage stable when browser bars or orientation change.
+    // Its finite entrance remains in site-animations.js; parallax is desktop only.
+    mm.add('(min-width: 1101px) and (prefers-reduced-motion: no-preference)', () => {
       gsap.timeline({scrollTrigger:{trigger:'#intro',start:'top top',end:'bottom top',scrub:.4}})
         .to('.intro-word',{scale:1.15,opacity:0,ease:'none'},0)
         .to('.intro-can-left',{xPercent:-70,yPercent:-40,rotation:50,ease:'none'},0)
         .to('.intro-can-center',{yPercent:-75,rotation:240,ease:'none'},0)
         .to('.intro-can-right',{xPercent:70,yPercent:-40,rotation:-50,ease:'none'},0)
         .to('.intro-bottom',{opacity:0,y:40,ease:'none'},0);
-
-      gsap.from('.footer-word',{yPercent:20,scrollTrigger:{trigger:'.footer',start:'top bottom',end:'bottom bottom',scrub:1}});
     });
     mm.add('(min-width: 769px) and (prefers-reduced-motion: no-preference)', () => {
       // La galerie lifestyle reste dans le flux : pas de pin-spacer entre les photos

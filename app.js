@@ -3,7 +3,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { flavors } from './flavors.js';
-import {orthographicFrame, dragIntent} from './product-layout.mjs';
+import {orthographicFrame} from './product-layout.mjs?v=18';
+import {bindCartonDrag} from './carton-drag.mjs';
 
 const $ = selector => document.querySelector(selector);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,6 +13,7 @@ const disposables = new Set();
 const keep = resource => { disposables.add(resource); return resource; };
 const dots=$('#hero-dots'), thumbnails=$('#flavor-thumbnails');
 const orientations=flavors.map(()=>({yaw:0,pitch:0}));
+const rotationControls=[];
 
 flavors.forEach((flavor,index) => {
   const dot=document.createElement('button'); dot.type='button'; dot.setAttribute('aria-label',flavor.name); dot.setAttribute('aria-pressed',String(index===0)); dot.addEventListener('click',()=>selectFlavor(index)); dots.append(dot);
@@ -22,6 +24,7 @@ flavors.forEach((flavor,index) => {
 });
 
 function selectFlavor(index) {
+  rotationControls.forEach(control=>control.cancel());
   active=(index+flavors.length)%flavors.length; const f=flavors[active];
   document.documentElement.style.setProperty('--hero',f.color); document.documentElement.style.setProperty('--accent',f.accent);
   $('.hero').style.color=f.ink;
@@ -51,29 +54,15 @@ $('#next').addEventListener('click',()=>selectFlavor(active+1));
 const stage=$('#hero-stage');
 // Manipulation directe uniquement : la molette reste réservée au défilement de la page.
 function bindRotation(element) {
-  let drag=null;
   const publish=()=>{element.dataset.rotation=orientations[active].yaw.toFixed(3);dirty=true;wakeRender();};
-  element.addEventListener('pointerdown',event=>{
-    if(event.button!==0 || !event.isPrimary || event.target.closest('button,a'))return;
-    const angle=orientations[active];drag={id:event.pointerId,index:active,x:event.clientX,y:event.clientY,yaw:angle.yaw,pitch:angle.pitch,type:event.pointerType,intent:event.pointerType==='touch'?'pending':'rotate'};
-    if(drag.intent==='rotate'){element.setPointerCapture(event.pointerId);element.classList.add('is-dragging');element.focus({preventScroll:true});}
+  const control=bindCartonDrag(element,{
+    getPose:()=>orientations[active],
+    onChange:pose=>{Object.assign(orientations[active],pose);publish();},
+    onStart:()=>rotationControls.forEach(item=>item.cancel()), reduced
   });
-  element.addEventListener('pointermove',event=>{
-    if(!drag||event.pointerId!==drag.id)return;
-    const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
-    if(drag.intent==='pending'){
-      drag.intent=dragIntent(dx,dy,drag.type);
-      if(drag.intent==='scroll'){drag=null;return;}
-      if(drag.intent==='pending')return;
-      element.setPointerCapture(event.pointerId);element.classList.add('is-dragging');
-    }
-    const angle=orientations[drag.index];angle.yaw=drag.yaw+dx*.012;
-    if(drag.type!=='touch')angle.pitch=THREE.MathUtils.clamp(drag.pitch+dy*.006,-.55,.55);
-    publish();
-  });
-  const finish=event=>{if(!drag||event.pointerId!==drag.id)return;drag=null;element.classList.remove('is-dragging');if(element.hasPointerCapture(event.pointerId))element.releasePointerCapture(event.pointerId);};
-  ['pointerup','pointercancel','lostpointercapture'].forEach(type=>element.addEventListener(type,finish));
+  rotationControls.push(control);
   element.addEventListener('keydown',event=>{
+    control.cancel();
     const angle=orientations[active];
     if(event.key==='ArrowRight')angle.yaw+=.2;
     else if(event.key==='ArrowLeft')angle.yaw-=.2;
@@ -84,8 +73,8 @@ function bindRotation(element) {
   });
 }
 bindRotation(stage);bindRotation($('#detail-stage'));
-$('#reset-rotation').addEventListener('click',()=>{orientations[active].yaw=0;orientations[active].pitch=0;dirty=true;wakeRender();});
-$('#show-back').addEventListener('click',()=>{orientations[active].yaw+=Math.PI;dirty=true;wakeRender();});
+$('#reset-rotation').addEventListener('click',()=>{rotationControls.forEach(control=>control.cancel());orientations[active].yaw=0;orientations[active].pitch=0;dirty=true;wakeRender();});
+$('#show-back').addEventListener('click',()=>{rotationControls.forEach(control=>control.cancel());orientations[active].yaw+=Math.PI;dirty=true;wakeRender();});
 
 // Aperçu photo pendant le chargement du vrai GLB.
 function makeCan(flavor) {
@@ -190,7 +179,7 @@ try {
 }
 
 window.addEventListener('pagehide',()=>{
-  destroyed=true;cancelAnimationFrame(frame);renderWake.disconnect();
+  destroyed=true;rotationControls.forEach(control=>control.dispose());cancelAnimationFrame(frame);renderWake.disconnect();
   views.forEach(view=>{view.resize.disconnect();view.observer.disconnect();view.renderer.dispose();});
   disposables.forEach(resource=>resource.dispose());
 },{once:true});

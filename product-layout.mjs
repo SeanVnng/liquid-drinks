@@ -18,6 +18,11 @@ export function perspectiveDistance(size, aspect, fov = 30) {
 // Vertical touch gestures belong to the page. Horizontal ones rotate the carton.
 export function dragIntent(dx, dy, pointerType) {
   if (pointerType !== 'touch') return 'rotate';
-  if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return 'pending';
-  return Math.abs(dx) > Math.abs(dy) * 1.15 ? 'rotate' : 'scroll';
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 5) return 'pending';
+  return Math.abs(dx) > Math.abs(dy) * 1.05 ? 'rotate' : 'scroll';
+}
+
+// Three quarters of the touch surface is one full revolution, on any phone.
+export function rotationGain(width, pointerType) {
+  return pointerType === 'touch' ? Math.PI * 2 / Math.max(160, width * .75) : .012;
 }
